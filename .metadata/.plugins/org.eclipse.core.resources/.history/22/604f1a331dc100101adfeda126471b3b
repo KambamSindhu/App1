@@ -1,0 +1,15 @@
+package in.ashokit.Service;
+
+import in.ashokit.entity.User;
+
+public class UserServiceImpl implements UserService {
+
+	@Autowired
+	priavte UserRepo userRepo;
+	@Override
+	public boolean registerUser(User user) {
+		
+		return false;
+	}
+
+}

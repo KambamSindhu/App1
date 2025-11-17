@@ -1,0 +1,20 @@
+package in.ashokit.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.stereotype.Service;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+
+import in.ashokit.binding.LoginForm;
+
+
+@Controller
+public class userController {
+  
+	@GetMapping("/login")
+	public String loginPage(Model model)
+	{
+		 model.addAttribute("loginForm", new LoginForm());
+		return "login";
+	}
+}

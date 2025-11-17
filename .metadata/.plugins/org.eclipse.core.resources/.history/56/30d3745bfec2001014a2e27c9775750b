@@ -1,0 +1,46 @@
+package in.ashokit.Service;
+
+import java.time.LocalDate;
+
+import javax.servlet.http.HttpSession;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import in.ashokit.binding.PostFormSubmit;
+import in.ashokit.entity.Post;
+import in.ashokit.entity.UserDtlsEntity;
+
+@Service
+public class PostServiceImpl implements PostService {
+
+	@Autowired
+	HttpSession session;
+	
+	@Autowired 
+	UserRepo userRepo;
+	@Override
+	public boolean addPost(PostFormSubmit post) {
+		Post entity=new Post();
+		entity.setTitle(post.getTitle());
+		entity.setDescription(post.getDescription());
+		entity.setContent(post.getContent());
+		entity.setCreatedOn(LocalDate.now());  // if field is LocalDate
+        if(entity.getUpdatedOn()==null)
+        {
+        	entity.setUpdatedOn(LocalDate.now());
+        }
+        Integer userId = (Integer) session.getAttribute("userId");
+        if (userId != null) {
+	    	UserDtlsEntity user = userRepo.findById(userId).orElse(null);
+	    	entity.setUser(user);
+	    }
+
+	    studentEnqRepo.save(entity);
+
+	    return true;
+		
+		return false;
+	}
+
+}

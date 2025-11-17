@@ -1,0 +1,8 @@
+package in.ashokit.Service;
+import in.ashokit.entity.User;
+
+
+public interface UserService {
+      
+	public boolean registerUser(User user);
+}

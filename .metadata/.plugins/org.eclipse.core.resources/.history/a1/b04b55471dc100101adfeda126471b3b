@@ -1,0 +1,18 @@
+package in.ashokit.Service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
+import in.ashokit.entity.User;
+import in.ashokit.repo.UserRepo;
+
+public class UserServiceImpl implements UserService {
+
+	@Autowired
+	private UserRepo userRepo;
+	@Override
+	public boolean registerUser(User user) {
+		userRepo.save(user);
+		return false;
+	}
+
+}

@@ -1,0 +1,9 @@
+package in.ashokit.repo;
+
+import in.ashokit.entity.Post;
+
+public class PostRepo implements JPARepository<Post,Integer> {
+
+	
+
+}

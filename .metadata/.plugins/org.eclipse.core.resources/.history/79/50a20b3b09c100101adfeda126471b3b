@@ -1,0 +1,7 @@
+package in.ashokit.binding;
+
+public class LoginForm {
+
+	  private String email;
+	    private String pwd;
+}

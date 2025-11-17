@@ -1,0 +1,25 @@
+package in.ashokit.Service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import in.ashokit.entity.User;
+import in.ashokit.repo.UserRepo;
+
+@Service
+public class UserServiceImpl implements UserService {
+
+	@Autowired
+	private UserRepo userRepo;
+	@Override
+	public boolean registerUser(User user) {
+	    
+		System.out.print(user.getEmail());
+		User u=userRepo.findByEmail(user.getEmail());
+		if(u!=null) { return false; }
+		
+		userRepo.save(user);
+		return true;
+	}
+
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>Login</title>
+
+<style>
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #f2f2f2, #e0e0e0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-container {
+      background-color: white;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      overflow: hidden;
+      width: 80%;
+      max-width: 900px;
+      display: flex;
+      flex-direction: row;
+    }
+
+    .left-box {
+      flex: 1;
+      padding: 40px;
+    }
+
+    .btn-dark {
+      background: linear-gradient(135deg, #f6d365, #fda085);
+      border: none;
+      font-weight: 500;
+    }
+
+    .btn-dark:hover {
+      opacity: 0.9;
+    }
+</style>
+
+</head>
+
+<body>
+
+
+    
+
+        <div class="text-center mb-4 d-flex justify-content-center align-items-center">
+            <img src="/images/logo3.png" alt="Logo" style="width: 50px; height: 50px; margin-right: 10px;">
+            <h1 class="mb-0">Login to Your Account</h1>
+        </div>
+
+        <h6 th:if="${errMsg}" style="color:red;" th:text="${errMsg}"></h6>
+
+        <form th:action="@{/login}" th:object="${loginForm}" method="POST">
+
+            <div class="mb-3">
+                <label class="form-label">Enter Username</label>
+                <input th:field="*{email}" type="text" class="form-control" placeholder="Username" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input th:field="*{pwd}" type="password" class="form-control" placeholder="Password" required>
+            </div>
+
+            <button type="submit" class="btn btn-dark w-100 mt-3">Login</button>
+
+           
+
+            <div class="mt-3 text-center">
+                <span>Don't have an account?</span>
+                <a href="/signup" class="btn btn-create btn-sm ms-2">Create New</a>
+            </div>
+
+        </form>
+
+    
+</body>
+</html>

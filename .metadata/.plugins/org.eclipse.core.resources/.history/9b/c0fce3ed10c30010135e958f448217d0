@@ -1,0 +1,10 @@
+package in.ashokit.Service;
+
+import in.ashokit.binding.PostFormSubmit;
+
+public interface PostService {
+       
+	public boolean addPost(PostFormSubmit post);
+	
+	public List<Post> getAllEnquired(Integer id);
+}

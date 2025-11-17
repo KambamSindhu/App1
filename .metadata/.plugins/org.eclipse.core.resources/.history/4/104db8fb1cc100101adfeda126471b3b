@@ -1,0 +1,9 @@
+package in.ashokit.Service;
+
+import org.springframework.stereotype.Service;
+
+@Service
+public interface UserService {
+      
+	public boolean registerUser();
+}

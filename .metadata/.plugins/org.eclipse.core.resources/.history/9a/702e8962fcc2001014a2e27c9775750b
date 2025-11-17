@@ -1,0 +1,6 @@
+package in.ashokit.Service;
+
+public interface PostService {
+       
+	public boolean addPost;
+}
